@@ -1,0 +1,22 @@
+<%= form_with url: "/search", method: :post do |form| %>
+    <%= form.label :cpostal, "Ingresa codigo postal:" %>
+    <%= form.text_field :cpostal %>
+    <%= form.submit %>
+<% end %>
+
+<%if @not_found%>
+    <p>Información no encontrada.</p>
+<% end %>
+
+<% if @results %>
+    <h2>Clima de <%= @results["name"]%></h2>
+<% end %>
+<% if @location_details %>
+        <ul>
+            <li>Temperatura: <%= @location_details["main"]["temp"] %> celsius</li>
+            <li>Sensación termica: <%= @location_details["main"]["feels_like"] %> celsius</li>
+            <li>Hora amanecer: <%= Time.at(@location_details["sys"]["sunrise"]) %> </li>
+            <li>Hora atardecer: <%= Time.at(@location_details["sys"]["sunset"]) %> </li>
+            <li>Zona Horaria: <%= @location_details["timezone"] %> </li>
+        </ul>
+<% end %>

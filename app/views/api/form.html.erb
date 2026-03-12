@@ -1,0 +1,7 @@
+<h1>Busqueda</h1>
+
+<%= form_with url: "/search", method: :post do |form| %>
+    <%= form.label :cpostal, "Ingresa codigo postal:" %>
+    <%= form.text_field :cpostal %>
+    <%= form.submit %>
+<% end %>
